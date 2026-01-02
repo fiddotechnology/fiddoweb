@@ -1,0 +1,91 @@
+╔═══════════════════════════════════════════════════════════════╗
+║     FIDDO TECHNOLOGY - cPanel Deployment Checklist           ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ PRE-DEPLOYMENT
+  □ Production build completed (npm run build)
+  □ All files in /dist/ folder ready
+  □ cPanel login credentials ready
+  □ Domain DNS pointed to hosting
+
+✅ DEPLOYMENT STEPS
+  □ 1. Login to cPanel
+  □ 2. Open File Manager
+  □ 3. Navigate to public_html
+  □ 4. Backup existing files (if any)
+  □ 5. Keep /billing/ folder (WHMCS - DON'T DELETE!)
+  □ 6. Upload all files from /dist/ folder
+  □ 7. Upload .htaccess file (security & routing)
+  □ 8. Set permissions: Files=644, Folders=755
+  □ 9. Verify .htaccess is visible (show hidden files)
+
+✅ POST-DEPLOYMENT TESTING
+  □ Homepage loads: https://fiddotechnology.com
+  □ All navigation links work
+  □ Test each page:
+     □ Web Hosting
+     □ Email Hosting  
+     □ Domain Registration
+     □ Domain Transfer
+     □ Web Design
+     □ Cyber Security
+     □ System Development
+     □ Mobile Apps
+     □ Home Automation
+     □ About Us
+     □ Contact
+  □ Page refresh works (no 404 errors)
+  □ SSL certificate active (https://)
+  □ WHMCS accessible (/billing/)
+  □ WhatsApp widget works
+  □ Mobile responsive design
+  □ All images load correctly
+  □ Forms work properly
+
+✅ SECURITY CHECKS
+  □ HTTPS redirects working
+  □ Security headers active
+  □ .htaccess protecting sensitive files
+  □ Directory browsing disabled
+  □ Test at: https://securityheaders.com
+
+✅ FINAL STEPS
+  □ Clear browser cache and test
+  □ Test on different devices
+  □ Test on different browsers
+  □ Update Google Search Console
+  □ Submit sitemap
+  □ Monitor for 24 hours
+
+═══════════════════════════════════════════════════════════════
+
+📁 FILES TO UPLOAD FROM /dist/ FOLDER:
+  - index.html
+  - .htaccess (IMPORTANT!)
+  - favicon.png
+  - logo.png
+  - logowe.png
+  - frd.png
+  - placeholder.svg
+  - robots.txt
+  - /assets/ folder (CSS & JS)
+  - /images/ folder (if exists)
+
+⚠️  CRITICAL REMINDERS:
+  ✓ DO NOT delete /billing/ folder
+  ✓ Upload .htaccess file
+  ✓ Enable "Show Hidden Files" in cPanel
+  ✓ Set correct permissions (644/755)
+  ✓ Test thoroughly before announcing
+
+═══════════════════════════════════════════════════════════════
+
+📞 SUPPORT CONTACTS:
+  Email: support@fiddotechnology.com
+  Phone: +252 61 479 7656
+  Phone: +252 61 479 7654
+  WhatsApp: +252 61 479 7654
+
+═══════════════════════════════════════════════════════════════
+
+

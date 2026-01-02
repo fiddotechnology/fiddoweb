@@ -1,0 +1,27 @@
+# Security Headers for FIDDO TECHNOLOGY
+/*
+  # Prevent clickjacking attacks
+  X-Frame-Options: DENY
+  
+  # Enable XSS protection
+  X-XSS-Protection: 1; mode=block
+  
+  # Prevent MIME type sniffing
+  X-Content-Type-Options: nosniff
+  
+  # Referrer Policy
+  Referrer-Policy: strict-origin-when-cross-origin
+  
+  # Content Security Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://fiddotechnology.com https://wa.me; frame-ancestors 'none';
+  
+  # Permissions Policy
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  
+  # Strict Transport Security (HTTPS only)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  
+  # Cache Control
+  Cache-Control: public, max-age=3600, must-revalidate
+
+

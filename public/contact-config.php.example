@@ -1,0 +1,36 @@
+<?php
+/**
+ * Email Configuration File
+ * Copy this file to contact-config.php and fill in your email settings
+ * DO NOT commit contact-config.php to version control (it contains sensitive data)
+ */
+
+return [
+    // Method: 'mail' for PHP mail() function, 'smtp' for SMTP
+    'method' => 'mail',
+    
+    // For PHP mail() method - use an existing email account in cPanel
+    'mail' => [
+        'from_email' => 'noreply@fiddotechnology.com',
+        'from_name' => 'FIDDO Technology Contact Form',
+        'reply_to' => 'support@fiddotechnology.com',
+    ],
+    
+    // For SMTP method - fill these in if using SMTP
+    'smtp' => [
+        'host' => 'mail.fiddotechnology.com', // or smtp.gmail.com, smtp.office365.com, etc.
+        'port' => 587, // Usually 587 for TLS, 465 for SSL, 25 for no encryption
+        'encryption' => 'tls', // 'tls', 'ssl', or 'none'
+        'username' => 'support@fiddotechnology.com', // Your email account
+        'password' => '', // Your email password
+        'from_email' => 'support@fiddotechnology.com',
+        'from_name' => 'FIDDO Technology Contact Form',
+    ],
+    
+    // Recipient email
+    'to_email' => 'support@fiddotechnology.com',
+    
+    // Send confirmation email to user?
+    'send_confirmation' => true,
+];
+

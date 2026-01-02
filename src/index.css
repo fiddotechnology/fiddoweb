@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 230 50% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 50% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 50% 25%;
+
+    --primary: 230 50% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 230 45% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 14% 96%;
+    --muted-foreground: 230 9% 46%;
+
+    --accent: 230 50% 25%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 13% 91%;
+    --input: 230 13% 91%;
+    --ring: 230 50% 25%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(230, 50%, 25%) 0%, hsl(230, 45%, 30%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(230, 50%, 25%) 0%, hsl(230, 45%, 30%) 100%);
+    
+    --shadow-soft: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-medium: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-large: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  }
+
+  .dark {
+    --background: 230 50% 25%;
+    --foreground: 0 0% 100%;
+
+    --card: 230 50% 25%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 50% 25%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 230 50% 25%;
+
+    --secondary: 230 45% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 20% 30%;
+    --muted-foreground: 230 9% 70%;
+
+    --accent: 230 50% 25%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 30%;
+    --input: 230 20% 30%;
+    --ring: 230 50% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Poppins',sans-serif] antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-large {
+    box-shadow: var(--shadow-large);
+  }
+}

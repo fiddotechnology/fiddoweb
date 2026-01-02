@@ -1,0 +1,60 @@
+╔════════════════════════════════════════════════════════════════╗
+║           FIDDO TECHNOLOGY - QUICK DEPLOYMENT GUIDE            ║
+╚════════════════════════════════════════════════════════════════╝
+
+📦 YOUR FILES ARE HERE:
+   C:\Users\KCT\Pictures\Camera Roll\websi\fiddotech-nexus-main\dist\
+
+🚀 DEPLOY IN 5 SIMPLE STEPS:
+
+   1️⃣  Login to cPanel → File Manager
+   
+   2️⃣  Go to public_html folder
+   
+   3️⃣  Upload ALL files from /dist/ folder
+       (Don't forget .htaccess file!)
+   
+   4️⃣  Keep /billing/ folder - DON'T DELETE!
+   
+   5️⃣  Test: https://fiddotechnology.com
+
+════════════════════════════════════════════════════════════════
+
+📋 NEED DETAILED HELP?
+
+   Read: CPANEL_DEPLOYMENT_GUIDE.md
+   Use:  DEPLOYMENT_CHECKLIST.txt
+
+════════════════════════════════════════════════════════════════
+
+✅ WHAT'S INCLUDED:
+
+   ✓ 14 Professional Pages
+   ✓ Hosting Plans (Bronze/Silver/Gold)
+   ✓ Email Hosting Plans
+   ✓ Web Design Packages
+   ✓ Contact Form
+   ✓ WhatsApp Chat Widget
+   ✓ Mobile Responsive
+   ✓ Security Headers
+   ✓ SEO Optimized
+   ✓ Fast Loading
+
+════════════════════════════════════════════════════════════════
+
+⚠️  IMPORTANT:
+
+   ✓ Upload .htaccess file (routing & security)
+   ✓ Keep /billing/ folder (WHMCS)
+   ✓ Set permissions: Files=644, Folders=755
+   ✓ Enable "Show Hidden Files" in cPanel
+
+════════════════════════════════════════════════════════════════
+
+🎉 YOU'RE READY TO GO LIVE!
+
+   Website: https://fiddotechnology.com
+   Support: support@fiddotechnology.com
+   Phone:   +252 61 479 7656
+
+

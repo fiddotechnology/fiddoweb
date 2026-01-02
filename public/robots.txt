@@ -1,0 +1,12 @@
+# FIDDO TECHNOLOGY - Robots.txt
+User-agent: *
+Allow: /
+Disallow: /billing/
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://fiddotechnology.com/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1

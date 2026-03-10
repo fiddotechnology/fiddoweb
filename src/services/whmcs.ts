@@ -56,21 +56,21 @@ class WHMCSService {
         {
           domain: `${domain}.com`,
           available: true,
-          price: 12.99,
+          price: 15,
           currency: 'USD',
           tld: 'com'
         },
         {
           domain: `${domain}.net`,
           available: true,
-          price: 14.99,
+          price: 15,
           currency: 'USD',
           tld: 'net'
         },
         {
           domain: `${domain}.org`,
           available: false,
-          price: 13.99,
+          price: 15,
           currency: 'USD',
           tld: 'org'
         }
@@ -279,9 +279,9 @@ class WHMCSService {
       console.error('Domain pricing error:', error);
       // Return fallback pricing
       return {
-        com: '12.99',
-        net: '14.99',
-        org: '13.99',
+        com: '15',
+        net: '15',
+        org: '15',
         so: '24.99',
         info: '14.99',
         biz: '15.99'

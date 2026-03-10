@@ -1,195 +1,167 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
+import { Facebook, Twitter, Linkedin, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+
+const footerLinks = {
+  hosting: [
+    { to: '/hosting/web-hosting', label: 'Web Hosting' },
+    { to: '/hosting/email-hosting', label: 'Email Hosting' },
+    { to: '/domains/register-domain', label: 'Domain Registration' },
+  ],
+  services: [
+    { to: '/services/web-design', label: 'Web Design' },
+    { to: '/services/system-development', label: 'System Development' },
+    { to: '/services/mobile-apps', label: 'Mobile Apps' },
+    { to: '/services/cyber-security', label: 'Cyber Security' },
+    { to: '/services/home-automation', label: 'Home Automation' },
+  ],
+};
 
 const Footer = () => {
-
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-[#001F3F] via-[#0A4DA2] to-[#001F3F] text-white">
-      {/* Subtle single pattern: diagonal lines */}
-      <div 
-        className="absolute inset-0 opacity-4"
+    <footer className="relative bg-[#031538] text-white overflow-hidden">
+      {/* Pattern */}
+      <div
+        className="absolute inset-0 opacity-[0.04]"
         style={{
-          backgroundImage: "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"140\" height=\"140\"><path d=\"M0 140 L140 0 M-40 40 L40 -40 M100 180 L180 100\" stroke=\"%2306b6d4\" stroke-width=\"1\" opacity=\"0.22\"/></svg>')",
-          backgroundSize: '140px 140px',
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%2306b6d4' stroke-width='0.5' fill='none'/%3E%3C/svg%3E")`,
+          backgroundSize: '40px 40px',
         }}
       />
+      <div
+        className="absolute top-0 left-0 right-0 h-px opacity-20"
+        style={{ background: 'linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.5), transparent)' }}
+      />
 
-      <div className="relative container mx-auto px-4 py-16 z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Company Info */}
-          <div>
-            <div className="mb-6">
-              <img
-                src="/logowe.png"
-                alt="FIDDO TECHNOLOGY"
-                className="h-16 w-auto"
-              />
-            </div>
-            <p className="text-gray-300 text-sm leading-relaxed mb-4">
-              Reliable hosting, domain registration, cybersecurity, and software solutions that empower your digital growth.
+      <div className="relative container mx-auto px-4 md:px-6 py-12 md:py-16 lg:py-20 z-10 max-w-6xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 lg:mb-14">
+          {/* Brand column */}
+          <div className="lg:col-span-5">
+            <Link to="/" className="inline-block mb-5">
+              <img src="/logowe.png" alt="FIDDO Technology" className="h-12 w-auto" />
+            </Link>
+            <p className="text-slate-400 text-sm leading-relaxed mb-4 max-w-sm">
+              Reliable hosting, domain registration, cybersecurity, and software solutions for your digital growth.
             </p>
-            <p className="text-cyan-400 text-sm font-semibold">
+            <p className="text-fiddo-cyan text-sm font-semibold">
               Your technology. Secured. Simplified.
             </p>
           </div>
 
-          {/* Hosting Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-cyan-400">Hosting & Domains</h4>
+          {/* Hosting & Domains */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-fiddo-cyan mb-4">
+              Hosting & Domains
+            </h4>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/hosting/web-hosting"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  Web Hosting
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/hosting/email-hosting"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  Email Hosting
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/domains/register-domain"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  Domain Registration
-                </Link>
-              </li>
+              {footerLinks.hosting.map(({ to, label }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="text-slate-400 hover:text-white text-sm flex items-center gap-2 group transition-colors"
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-0.5 translate-y-0.5 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Services */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-cyan-400">Our Services</h4>
+          <div className="lg:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-fiddo-cyan mb-4">
+              Services
+            </h4>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/services/web-design"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  Web Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/system-development"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  System Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/cyber-security"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  Cyber Security
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services/home-automation"
-                  className="text-gray-300 hover:text-cyan-400 text-sm flex items-center gap-2 group transition-colors"
-                >
-                  <span className="w-1 h-1 bg-cyan-400 rounded-full group-hover:w-2 transition-all"></span>
-                  Home Automation
-                </Link>
-              </li>
+              {footerLinks.services.map(({ to, label }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="text-slate-400 hover:text-white text-sm flex items-center gap-2 group transition-colors"
+                  >
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-0.5 translate-y-0.5 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-cyan-400">Contact Us</h4>
+          <div className="lg:col-span-3 sm:col-span-2">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-fiddo-cyan mb-4">
+              Contact
+            </h4>
             <ul className="space-y-4">
               <li>
                 <a
                   href="mailto:support@fiddotechnology.com"
-                  className="flex items-start gap-3 text-gray-300 hover:text-cyan-400 transition-colors group"
+                  className="flex items-start gap-3 text-slate-400 hover:text-white transition-colors group"
                 >
-                  <Mail className="w-5 h-5 mt-0.5 text-cyan-400 group-hover:scale-110 transition-transform" />
-                  <span className="text-sm">support@fiddotechnology.com</span>
+                  <Mail className="w-4 h-4 mt-0.5 text-fiddo-cyan flex-shrink-0" />
+                  <span className="text-sm break-all">support@fiddotechnology.com</span>
                 </a>
               </li>
               <li>
                 <a
                   href="tel:+252614797654"
-                  className="flex items-start gap-3 text-gray-300 hover:text-cyan-400 transition-colors group"
+                  className="flex items-start gap-3 text-slate-400 hover:text-white transition-colors group"
                 >
-                  <Phone className="w-5 h-5 mt-0.5 text-cyan-400 group-hover:scale-110 transition-transform" />
+                  <Phone className="w-4 h-4 mt-0.5 text-fiddo-cyan flex-shrink-0" />
                   <span className="text-sm">+252 61 479 7654</span>
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-gray-300">
-                <MapPin className="w-5 h-5 mt-0.5 text-cyan-400" />
+              <li className="flex items-start gap-3 text-slate-400">
+                <MapPin className="w-4 h-4 mt-0.5 text-fiddo-cyan flex-shrink-0" />
                 <span className="text-sm">Mogadishu, Somalia</span>
               </li>
             </ul>
 
-            {/* 🌐 Socials */}
-            <div className="flex gap-3 mt-6">
+            <div className="flex gap-2 mt-6">
               <a
                 href="https://www.facebook.com/fiddotechnology"
-                className="w-10 h-10 rounded-lg bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 flex items-center justify-center transition-all group"
+                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-fiddo-cyan/20 border border-white/10 hover:border-fiddo-cyan/30 flex items-center justify-center transition-all"
+                aria-label="Facebook"
               >
-                <Facebook className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors" />
+                <Facebook className="w-4 h-4 text-slate-400 hover:text-fiddo-cyan transition-colors" />
               </a>
               <a
                 href="https://twitter.com/fiddotechnology"
-                className="w-10 h-10 rounded-lg bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 flex items-center justify-center transition-all group"
+                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-fiddo-cyan/20 border border-white/10 hover:border-fiddo-cyan/30 flex items-center justify-center transition-all"
+                aria-label="Twitter"
               >
-                <Twitter className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors" />
+                <Twitter className="w-4 h-4 text-slate-400 hover:text-fiddo-cyan transition-colors" />
               </a>
               <a
                 href="https://www.linkedin.com/company/fiddotechnology"
-                className="w-10 h-10 rounded-lg bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 flex items-center justify-center transition-all group"
+                className="w-9 h-9 rounded-lg bg-white/5 hover:bg-fiddo-cyan/20 border border-white/10 hover:border-fiddo-cyan/30 flex items-center justify-center transition-all"
+                aria-label="LinkedIn"
               >
-                <Linkedin className="w-5 h-5 text-gray-400 group-hover:text-cyan-400 transition-colors" />
+                <Linkedin className="w-4 h-4 text-slate-400 hover:text-fiddo-cyan transition-colors" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* 🔹 Bottom Bar */}
-        <div className="border-t border-white/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm">
-              &copy; 2024 FIDDO TECHNOLOGY. All Rights Reserved.
-            </p>
-
-            <div className="flex gap-6 text-sm">
-              <Link
-                to="/about"
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                About Us
-              </Link>
-              <Link
-                to="/contact"
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Contact
-              </Link>
-              <a
-                href="https://fiddotechnology.com/billing/submitticket.php"
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Support
-              </a>
-            </div>
-          </div>
+        {/* Bottom bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-slate-500 text-xs sm:text-sm">
+            &copy; {new Date().getFullYear()} FIDDO Technology. All rights reserved.
+          </p>
+          <nav className="flex flex-wrap justify-center gap-6 text-xs sm:text-sm">
+            <Link to="/about" className="text-slate-500 hover:text-fiddo-cyan transition-colors">
+              About
+            </Link>
+            <Link to="/contact" className="text-slate-500 hover:text-fiddo-cyan transition-colors">
+              Contact
+            </Link>
+            <a
+              href="https://fiddotechnology.com/billing/submitticket.php"
+              className="text-slate-500 hover:text-fiddo-cyan transition-colors"
+            >
+              Support
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

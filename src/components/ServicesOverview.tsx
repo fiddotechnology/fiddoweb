@@ -1,130 +1,87 @@
-import { Shield, Code, Smartphone, Home } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Shield, Code, Smartphone, Home, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
+const services = [
+  {
+    to: '/services/cyber-security',
+    title: 'Cyber Security',
+    description: 'Protect your digital assets with enterprise-grade security, monitoring, and incident response.',
+    icon: Shield,
+  },
+  {
+    to: '/services/system-development',
+    title: 'System Development',
+    description: 'Custom software and integrations built for scale, reliability, and your business processes.',
+    icon: Code,
+  },
+  {
+    to: '/services/mobile-apps',
+    title: 'Mobile App Development',
+    description: 'Native and cross-platform apps for iOS and Android. Design, build, and launch with confidence.',
+    icon: Smartphone,
+  },
+  {
+    to: '/services/home-automation',
+    title: 'Home Automation',
+    description: 'Smart home and IoT solutions. Integration, control, and automation for modern living.',
+    icon: Home,
+  },
+];
 
 const ServicesOverview = () => {
   return (
-    <section className="relative py-20 overflow-hidden">
-      {/* 🧠 Background Layer with Soft Tech Pattern */}
-      <div className="absolute inset-0 z-0">
-        {/* gradient base */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white via-[#EAF4FF] to-[#D8E8FF]" />
-
-        {/* tech grid lines */}
-        <div
-          className="absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"140\" height=\"140\"><g stroke=\"%23052466\" stroke-opacity=\"0.15\" stroke-width=\"0.8\"><path d=\"M0 70 H140 M70 0 V140 M35 0 V140 M0 35 H140\"/></g></svg>')",
-            backgroundSize: '220px'
-          }}
-        />
-
-        {/* hex pattern */}
-        <div
-          className="absolute inset-0 opacity-15 mix-blend-overlay"
-          style={{
-            backgroundImage:
-              "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"86\"><g fill=\"none\" stroke=\"%230A4DA2\" stroke-opacity=\"0.12\" stroke-width=\"0.8\"><polygon points=\"25,0 75,0 100,43 75,86 25,86 0,43\"/></g></svg>')",
-            backgroundSize: '200px'
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 container mx-auto px-6">
-        {/* 🧩 Header */}
-        <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#031538] mb-3">Our Core Services</h2>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Professional IT solutions built for innovation and reliability.
+    <section className="relative py-10 md:py-12 overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
+        {/* Section header */}
+        <header className="mb-8 md:mb-9">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-fiddo-blue dark:text-fiddo-cyan mb-3">
+            Services
           </p>
+          <h2 className="text-2xl md:text-3xl lg:text-[2rem] font-bold text-slate-900 dark:text-white tracking-tight mb-3 max-w-2xl">
+            Solutions built for your business
+          </h2>
+          <p className="text-slate-600 dark:text-gray-400 text-base md:text-lg max-w-xl">
+            From security and software to mobile and IoT — we deliver outcomes that scale.
+          </p>
+        </header>
+
+        {/* Services grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          {services.map(({ to, title, description, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className="group relative flex flex-col rounded-xl border border-slate-200 dark:border-gray-700/60 bg-white dark:bg-gray-800/50 p-6 md:p-7 transition-all duration-200 hover:border-fiddo-blue/40 dark:hover:border-fiddo-cyan/30 hover:shadow-lg hover:shadow-slate-200/50 dark:hover:shadow-black/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-fiddo-blue/50"
+            >
+              {/* Icon */}
+              <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-slate-100 dark:bg-gray-700/80 text-fiddo-blue dark:text-fiddo-cyan mb-5 group-hover:bg-fiddo-blue/10 dark:group-hover:bg-fiddo-cyan/10 group-hover:text-fiddo-blue dark:group-hover:text-fiddo-cyan transition-colors">
+                <Icon className="w-5 h-5" strokeWidth={2} />
+              </div>
+
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-2 leading-tight">
+                {title}
+              </h3>
+              <p className="text-sm text-slate-600 dark:text-gray-400 leading-relaxed flex-1">
+                {description}
+              </p>
+
+              {/* Link indicator */}
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-fiddo-blue dark:text-fiddo-cyan">
+                Learn more
+                <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-0.5 translate-y-0.5 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-200" />
+              </span>
+            </Link>
+          ))}
         </div>
 
-        {/* 🧱 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Link to="/services/cyber-security">
-            <Card
-              className="relative h-full bg-white/80 backdrop-blur-sm border border-blue-100/60 hover:border-blue-300/60 hover:shadow-xl transition-all hover:-translate-y-1 rounded-2xl overflow-hidden group"
-            >
-              {/* Glow background */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br from-[#0A4DA2] to-[#6EC6FF]" />
-
-              <CardHeader className="relative z-10">
-                <div className="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-4 border border-blue-100">
-                  <Shield className="w-7 h-7 text-[#052466]" />
-                </div>
-                <CardTitle className="text-lg font-semibold text-[#031538]">Cyber Security</CardTitle>
-              </CardHeader>
-
-              <CardContent className="relative z-10">
-                <CardDescription className="text-sm text-slate-600 leading-relaxed">
-                  Comprehensive security solutions to protect your digital assets from threats.
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/services/system-development">
-            <Card
-              className="relative h-full bg-white/80 backdrop-blur-sm border border-blue-100/60 hover:border-blue-300/60 hover:shadow-xl transition-all hover:-translate-y-1 rounded-2xl overflow-hidden group"
-            >
-              {/* Glow background */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br from-[#0A4DA2] to-[#6EC6FF]" />
-
-              <CardHeader className="relative z-10">
-                <div className="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-4 border border-blue-100">
-                  <Code className="w-7 h-7 text-[#052466]" />
-                </div>
-                <CardTitle className="text-lg font-semibold text-[#031538]">System Development</CardTitle>
-              </CardHeader>
-
-              <CardContent className="relative z-10">
-                <CardDescription className="text-sm text-slate-600 leading-relaxed">
-                  Custom enterprise software solutions tailored to your business needs.
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/services/mobile-apps">
-            <Card
-              className="relative h-full bg-white/80 backdrop-blur-sm border border-blue-100/60 hover:border-blue-300/60 hover:shadow-xl transition-all hover:-translate-y-1 rounded-2xl overflow-hidden group"
-            >
-              {/* Glow background */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br from-[#0A4DA2] to-[#6EC6FF]" />
-
-              <CardHeader className="relative z-10">
-                <div className="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-4 border border-blue-100">
-                  <Smartphone className="w-7 h-7 text-[#052466]" />
-                </div>
-                <CardTitle className="text-lg font-semibold text-[#031538]">Mobile App Development</CardTitle>
-              </CardHeader>
-
-              <CardContent className="relative z-10">
-                <CardDescription className="text-sm text-slate-600 leading-relaxed">
-                  Native and cross-platform mobile applications for iOS and Android.
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </Link>
-          <Link to="/services/home-automation">
-            <Card
-              className="relative h-full bg-white/80 backdrop-blur-sm border border-blue-100/60 hover:border-blue-300/60 hover:shadow-xl transition-all hover:-translate-y-1 rounded-2xl overflow-hidden group"
-            >
-              {/* Glow background */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-gradient-to-br from-[#0A4DA2] to-[#6EC6FF]" />
-
-              <CardHeader className="relative z-10">
-                <div className="w-14 h-14 rounded-xl bg-blue-50 flex items-center justify-center mb-4 border border-blue-100">
-                  <Home className="w-7 h-7 text-[#052466]" />
-                </div>
-                <CardTitle className="text-lg font-semibold text-[#031538]">Home Automation</CardTitle>
-              </CardHeader>
-
-              <CardContent className="relative z-10">
-                <CardDescription className="text-sm text-slate-600 leading-relaxed">
-                  Smart home and IoT solutions for modern living.
-                </CardDescription>
-              </CardContent>
-            </Card>
+        {/* Optional: view all CTA */}
+        <div className="mt-10 md:mt-12 text-center">
+          <Link
+            to="/services/cyber-security"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan transition-colors"
+          >
+            Explore all services
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

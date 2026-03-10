@@ -17,6 +17,13 @@ export default {
         poppins: ['Poppins', 'sans-serif'],
       },
       colors: {
+        /* WHMCS / FIDDO Tech brand */
+        fiddo: {
+          blue: "#0A4DA2",
+          dark: "#052466",
+          navy: "#031538",
+          cyan: "#06b6d4",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -55,6 +62,10 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        "fiddo": "0 10px 40px -10px rgba(10, 77, 162, 0.3)",
+        "fiddo-lg": "0 20px 50px -15px rgba(10, 77, 162, 0.25)",
       },
       keyframes: {
         "accordion-down": {

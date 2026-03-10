@@ -16,6 +16,7 @@ import HomeAutomation from "./pages/HomeAutomation";
 import WebDesign from "./pages/WebDesign";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Products from "./pages/Products";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ const App = () => (
           <Route path="/services/mobile-apps" element={<MobileApps />} />
           <Route path="/services/home-automation" element={<HomeAutomation />} />
           <Route path="/services/web-design" element={<WebDesign />} />
+          <Route path="/products" element={<Products />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

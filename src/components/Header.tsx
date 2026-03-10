@@ -8,227 +8,198 @@ const Header = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-sm border-b border-gray-200">
-      <nav className="container mx-auto px-6">
+    <header className="sticky top-0 z-50 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-gray-800">
+      <nav className="container mx-auto px-4 md:px-6">
         <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
           <Link to="/" className="flex items-center group">
-            <img 
-              src="/logo.png" 
-              alt="FIDDO TECHNOLOGY Logo" 
-              className="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+            <img
+              src="/logo.png"
+              alt="FIDDO TECHNOLOGY"
+              className="h-9 w-auto object-contain group-hover:opacity-90 transition-opacity"
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
-            <Link to="/" className="text-gray-700 hover:text-blue-600 transition-colors font-medium px-4 py-2 rounded-md hover:bg-gray-50">
+          <div className="hidden lg:flex items-center gap-0.5">
+            <Link
+              to="/"
+              className="text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+            >
               Home
             </Link>
 
-            {/* Hosting Mega Menu - Vertical */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('hosting')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 transition-colors font-medium px-4 py-2 rounded-md hover:bg-gray-50">
+              <button className="flex items-center gap-1 text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors">
                 <span>Hosting</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
               {activeDropdown === 'hosting' && (
-                  <div className="absolute top-full left-0 mt-2 w-80 bg-white shadow-xl rounded-xl p-3 z-50 border border-gray-200">
-                    <Link
-                      to="/hosting/web-hosting"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Server className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">Web Hosting</h3>
-                        <p className="text-sm text-gray-600 mt-1">Perfect for small to medium websites</p>
-                      </div>
-                    </Link>
-                    <Link
-                      to="/hosting/email-hosting"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Mail className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">Email Hosting</h3>
-                        <p className="text-sm text-gray-600 mt-1">Professional business email solutions</p>
-                      </div>
-                    </Link>
-                  </div>
-                )}
+                <div className="absolute top-full left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-gray-800 shadow-xl border border-slate-200 dark:border-gray-700 p-2 z-50">
+                  <Link
+                    to="/hosting/web-hosting"
+                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-fiddo-blue/5 dark:hover:bg-fiddo-navy/30 transition-colors group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-fiddo-blue/10 dark:bg-fiddo-navy/40 flex items-center justify-center group-hover:bg-fiddo-blue/20 dark:group-hover:bg-fiddo-blue/30">
+                      <Server className="w-5 h-5 text-fiddo-blue dark:text-fiddo-cyan" />
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-900 dark:text-white block">Web Hosting</span>
+                      <span className="text-sm text-slate-500 dark:text-gray-400">Small to medium sites</span>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/hosting/email-hosting"
+                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-fiddo-blue/5 dark:hover:bg-fiddo-navy/30 transition-colors group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-fiddo-blue/10 dark:bg-fiddo-navy/40 flex items-center justify-center group-hover:bg-fiddo-blue/20 dark:group-hover:bg-fiddo-blue/30">
+                      <Mail className="w-5 h-5 text-fiddo-blue dark:text-fiddo-cyan" />
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-900 dark:text-white block">Email Hosting</span>
+                      <span className="text-sm text-slate-500 dark:text-gray-400">Business email</span>
+                    </div>
+                  </Link>
+                </div>
+              )}
             </div>
 
-            {/* Domains Mega Menu - Vertical */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('domains')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 transition-colors font-medium px-4 py-2 rounded-md hover:bg-gray-50">
+              <button className="flex items-center gap-1 text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors">
                 <span>Domains</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
               {activeDropdown === 'domains' && (
-                  <div className="absolute top-full left-0 mt-2 w-80 bg-white shadow-xl rounded-xl p-3 z-50 border border-gray-200">
-                    <Link
-                      to="/domains/register-domain"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Globe className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">Register Domain</h3>
-                        <p className="text-sm text-gray-600 mt-1">Find your perfect domain name</p>
-                      </div>
-                    </Link>
-                    <Link
-                      to="/domains/transfer-domain"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <ArrowRightLeft className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">Transfer Domain</h3>
-                        <p className="text-sm text-gray-600 mt-1">Move your domain to us</p>
-                      </div>
-                    </Link>
-                  </div>
-                )}
+                <div className="absolute top-full left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-gray-800 shadow-xl border border-slate-200 dark:border-gray-700 p-2 z-50">
+                  <Link
+                    to="/domains/register-domain"
+                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-fiddo-blue/5 dark:hover:bg-fiddo-navy/30 transition-colors group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-fiddo-blue/10 dark:bg-fiddo-navy/40 flex items-center justify-center">
+                      <Globe className="w-5 h-5 text-fiddo-blue dark:text-fiddo-cyan" />
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-900 dark:text-white block">Register Domain</span>
+                      <span className="text-sm text-slate-500 dark:text-gray-400">Find your domain</span>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/domains/transfer-domain"
+                    className="flex items-center gap-4 p-3 rounded-xl hover:bg-fiddo-blue/5 dark:hover:bg-fiddo-navy/30 transition-colors group"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-fiddo-blue/10 dark:bg-fiddo-navy/40 flex items-center justify-center">
+                      <ArrowRightLeft className="w-5 h-5 text-fiddo-blue dark:text-fiddo-cyan" />
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-900 dark:text-white block">Transfer Domain</span>
+                      <span className="text-sm text-slate-500 dark:text-gray-400">Move to us</span>
+                    </div>
+                  </Link>
+                </div>
+              )}
             </div>
 
-            {/* Services Mega Menu - Vertical */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('services')}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center space-x-1 text-gray-700 hover:text-blue-600 transition-colors font-medium px-4 py-2 rounded-md hover:bg-gray-50">
+              <button className="flex items-center gap-1 text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors">
                 <span>Services</span>
                 <ChevronDown className="w-4 h-4" />
               </button>
               {activeDropdown === 'services' && (
-                  <div className="absolute top-full left-0 mt-2 w-80 bg-white shadow-xl rounded-xl p-3 z-50 border border-gray-200">
+                <div className="absolute top-full left-0 mt-1 w-72 rounded-2xl bg-white dark:bg-gray-800 shadow-xl border border-slate-200 dark:border-gray-700 p-2 z-50 max-h-[80vh] overflow-y-auto">
+                  {[
+                    { to: '/services/cyber-security', icon: Shield, label: 'Cyber Security', sub: 'Protect assets' },
+                    { to: '/services/system-development', icon: Code, label: 'System Development', sub: 'Enterprise solutions' },
+                    { to: '/services/mobile-apps', icon: Smartphone, label: 'Mobile Apps', sub: 'iOS & Android' },
+                    { to: '/services/home-automation', icon: Home, label: 'Home Automation', sub: 'Smart home & IoT' },
+                    { to: '/services/web-design', icon: Monitor, label: 'Web Design', sub: 'Responsive sites' },
+                  ].map(({ to, icon: Icon, label, sub }) => (
                     <Link
-                      to="/services/cyber-security"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
+                      key={to}
+                      to={to}
+                      className="flex items-center gap-4 p-3 rounded-xl hover:bg-fiddo-blue/5 dark:hover:bg-fiddo-navy/30 transition-colors group"
                     >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Shield className="w-6 h-6 text-blue-600" />
+                      <div className="w-11 h-11 rounded-xl bg-fiddo-blue/10 dark:bg-fiddo-navy/40 flex items-center justify-center">
+                        <Icon className="w-5 h-5 text-fiddo-blue dark:text-fiddo-cyan" />
                       </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 text-sm group-hover:text-blue-600 transition-colors">Cyber Security</h3>
-                        <p className="text-xs text-gray-600 mt-1">Protect your digital assets</p>
+                      <div>
+                        <span className="font-semibold text-slate-900 dark:text-white block text-sm">{label}</span>
+                        <span className="text-xs text-slate-500 dark:text-gray-400">{sub}</span>
                       </div>
                     </Link>
-                    <Link
-                      to="/services/system-development"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Code className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 text-sm group-hover:text-blue-600 transition-colors">System Development</h3>
-                        <p className="text-xs text-gray-600 mt-1">Custom enterprise solutions</p>
-                      </div>
-                    </Link>
-                    <Link
-                      to="/services/mobile-apps"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Smartphone className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 text-sm group-hover:text-blue-600 transition-colors">Mobile App Development</h3>
-                        <p className="text-xs text-gray-600 mt-1">iOS & Android applications</p>
-                      </div>
-                    </Link>
-                    <Link
-                      to="/services/home-automation"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Home className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 text-sm group-hover:text-blue-600 transition-colors">Home Automation</h3>
-                        <p className="text-xs text-gray-600 mt-1">Smart home & IoT solutions</p>
-                      </div>
-                    </Link>
-                    <Link
-                      to="/services/web-design"
-                      className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-colors group"
-                    >
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                        <Monitor className="w-6 h-6 text-blue-600" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-gray-800 text-sm group-hover:text-blue-600 transition-colors">Web Design</h3>
-                        <p className="text-xs text-gray-600 mt-1">Modern, responsive websites</p>
-                      </div>
-                    </Link>
-                  </div>
-                )}
+                  ))}
+                </div>
+              )}
             </div>
 
-            <Link to="/about" className="text-gray-700 hover:text-blue-600 transition-colors font-medium px-4 py-2 rounded-md hover:bg-gray-50">
+            <Link
+              to="/products"
+              className="text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+            >
+              Products
+            </Link>
+            <Link
+              to="/about"
+              className="text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+            >
               About
             </Link>
-            <Link to="/contact" className="text-gray-700 hover:text-blue-600 transition-colors font-medium px-4 py-2 rounded-md hover:bg-gray-50">
+            <Link
+              to="/contact"
+              className="text-slate-600 dark:text-gray-400 hover:text-fiddo-blue dark:hover:text-fiddo-cyan font-medium px-4 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+            >
               Contact
             </Link>
           </div>
 
-          {/* Client Area Button */}
           <div className="hidden lg:block">
-            <Button 
+            <Button
               asChild
-              className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-md transition-colors"
+              className="rounded-xl bg-gradient-to-r from-fiddo-blue to-fiddo-cyan hover:opacity-95 text-white font-medium px-5 py-2.5 shadow-lg "
             >
-              <a href="/billing/clientarea.php">Client Area</a>
+              <a href="https://fiddotechnology.com/billing">Client Area</a>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-gray-700 hover:text-blue-600 transition-colors p-2 rounded-md hover:bg-gray-50"
+            className="lg:hidden p-2.5 rounded-xl text-slate-600 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-gray-800 transition-colors"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {mobileMenuOpen && (
-            <div className="lg:hidden py-4 space-y-1 bg-white border-t border-gray-200">
-              <Link to="/" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Home</Link>
-              <Link to="/hosting/web-hosting" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Web Hosting</Link>
-              <Link to="/hosting/email-hosting" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Email Hosting</Link>
-              <Link to="/domains/register-domain" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Register Domain</Link>
-              <Link to="/domains/transfer-domain" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Transfer Domain</Link>
-              <Link to="/services/cyber-security" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Cyber Security</Link>
-              <Link to="/services/system-development" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">System Development</Link>
-              <Link to="/services/mobile-apps" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Mobile Apps</Link>
-              <Link to="/services/home-automation" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Home Automation</Link>
-              <Link to="/services/web-design" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Web Design</Link>
-              <Link to="/about" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">About</Link>
-              <Link to="/contact" className="block py-3 px-4 text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Contact</Link>
-              <Button asChild className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium">
-                <a href="/billing/clientarea.php">Client Area</a>
+          <div className="lg:hidden py-4 border-t border-slate-200 dark:border-gray-800 space-y-0.5">
+            <Link to="/" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+            <Link to="/hosting/web-hosting" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Web Hosting</Link>
+            <Link to="/hosting/email-hosting" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Email Hosting</Link>
+            <Link to="/domains/register-domain" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Register Domain</Link>
+            <Link to="/domains/transfer-domain" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Transfer Domain</Link>
+            <Link to="/services/cyber-security" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Cyber Security</Link>
+            <Link to="/services/system-development" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>System Development</Link>
+            <Link to="/services/mobile-apps" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Mobile Apps</Link>
+            <Link to="/services/home-automation" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Home Automation</Link>
+            <Link to="/services/web-design" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Web Design</Link>
+            <Link to="/products" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Products</Link>
+            <Link to="/about" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>About</Link>
+            <Link to="/contact" className="block py-3 px-4 rounded-lg text-slate-700 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+            <div className="pt-3 px-4">
+              <Button asChild className="w-full rounded-xl bg-gradient-to-r from-fiddo-blue to-fiddo-cyan hover:opacity-95 text-white font-medium py-3">
+                <a href="https://fiddotechnology.com/billing">Client Area</a>
               </Button>
             </div>
-          )}
+          </div>
+        )}
       </nav>
     </header>
   );

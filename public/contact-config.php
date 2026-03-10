@@ -27,4 +27,13 @@ return [
 
     // When true, SMTP will send even when running on localhost (use with caution)
     'force_send_on_local' => false,
+
+    // WHMCS API: create a support ticket for each contact form submission
+    'whmcs_ticket' => [
+        'url'        => 'https://fiddotechnology.com/billing',
+        'identifier' => '1ftwOlyikIIyszYvXpJkwaUKovcYvE3f',
+        'secret'     => 'luJ0lWtswvoVshIaQduxFWc4YaBqCDBJ',
+        'deptid'     => 1,
+        'clientid'   => 1,
+    ],
 ];

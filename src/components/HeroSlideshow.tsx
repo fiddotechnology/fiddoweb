@@ -1,276 +1,198 @@
 import { useState, useEffect } from 'react';
-import {
-  Server,
-  Globe,
-  Shield,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Zap,
-  Lock,
-} from 'lucide-react';
-import { Button } from './ui/button';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const slides = [
   {
     id: 1,
-    bgImage: '/images/c11.png',
-    icon: Shield,
-    badge: 'Cybersecurity',
-    title: 'Your Digital Security, Our Priority',
-    description: 'Enterprise-grade protection with advanced threat monitoring and 24/7 security operations.',
-    ctaText: 'Explore Security',
+    image: '/images/c11.png',
+    badge: 'Cyber Security',
+    title: 'Protect your digital assets',
+    description: 'Comprehensive security solutions to protect your business from threats. Enterprise-grade monitoring and 24/7 operations.',
+    ctaText: 'Explore security',
     ctaLink: '/services/cyber-security',
-    gradient: 'from-[#0A4DA2] to-[#052466]',
-    accent: 'cyan-400',
   },
   {
     id: 2,
-    bgImage: '/images/c22.png',
-    icon: Server,
-    badge: 'Hosting Infrastructure',
-    title: '24/7 Global Network Operations',
-    description: 'World-class hosting infrastructure ensuring maximum uptime and performance for your business.',
-    ctaText: 'View Plans',
-    ctaLink: '/hosting/web-hosting',
-    gradient: 'from-[#052466] to-[#031538]',
-    accent: 'cyan-500',
+    image: '/images/c22.png',
+    badge: 'System Development',
+    title: 'Custom software for your business',
+    description: 'Custom enterprise software solutions tailored to your business needs. Built for scale and reliability.',
+    ctaText: 'Learn more',
+    ctaLink: '/services/system-development',
   },
   {
     id: 3,
-    bgImage: '/images/c33.png',
-    icon: Globe,
-    badge: 'Innovation',
-    title: 'Empowering Digital Transformation',
-    description: 'Cutting-edge technology solutions designed to accelerate your business growth and success.',
-    ctaText: 'Get Started',
-    ctaLink: '/services',
-    gradient: 'from-[#031538] to-[#0A4DA2]',
-    accent: 'cyan-400',
+    image: '/images/c33.png',
+    badge: 'Mobile App Development',
+    title: 'Apps for iOS and Android',
+    description: 'Native and cross-platform mobile applications that connect you with your customers everywhere.',
+    ctaText: 'View services',
+    ctaLink: '/services/mobile-apps',
   },
 ];
 
 const HeroSlideshow = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [current, setCurrent] = useState(0);
+  const [autoplay, setAutoplay] = useState(true);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    if (!autoplay) return;
+    const t = setInterval(() => setCurrent((c) => (c + 1) % slides.length), 5500);
+    return () => clearInterval(t);
+  }, [autoplay]);
 
-    return () => clearInterval(interval);
-  }, [isAutoPlaying]);
-
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-    setIsAutoPlaying(false);
-    setTimeout(() => setIsAutoPlaying(true), 12000);
+  const go = (index: number) => {
+    setCurrent(index);
+    setAutoplay(false);
+    setTimeout(() => setAutoplay(true), 8000);
   };
 
-  const nextSlide = () => {
-    goToSlide((currentSlide + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    goToSlide((currentSlide - 1 + slides.length) % slides.length);
-  };
-
-  const currentSlideData = slides[currentSlide];
-  const IconComponent = currentSlideData.icon;
+  const slide = slides[current];
 
   return (
-    <div className="relative h-[650px] md:h-[750px] w-full overflow-hidden bg-[#031538]">
-      {/* Background Images with Slide Transition */}
-      <div className="absolute inset-0">
-        {slides.map((slide, index) => (
+    <section className="relative w-full overflow-hidden bg-[#031538]" aria-label="Hero carousel">
+      {/* Height: compact hero */}
+      <div className="relative h-[320px] sm:h-[360px] md:h-[400px] lg:h-[440px] xl:h-[480px]">
+        {/* Slide layers */}
+        {slides.map((s, i) => (
           <div
-            key={slide.id}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-              index === currentSlide 
-                ? 'opacity-100 scale-100 z-10' 
-                : 'opacity-0 scale-105 z-0'
+            key={s.id}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              i === current ? 'opacity-100 z-10' : 'opacity-0 z-0'
             }`}
           >
             <div
               className="absolute inset-0 bg-cover bg-center"
               style={{
-                backgroundImage: `url('${slide.bgImage}')`,
-                filter: 'brightness(0.7) saturate(1.2)',
+                backgroundImage: `url('${s.image}')`,
+                filter: 'brightness(0.55) saturate(1.1)',
               }}
             />
-            
-            {/* Brand Color Overlay */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${slide.gradient} opacity-75`} />
-            
-            {/* Subtle Pattern Overlay */}
-            <div 
-              className="absolute inset-0 opacity-10"
+            <div
+              className="absolute inset-0"
               style={{
-                backgroundImage: "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\"><g fill=\"none\" stroke=\"%2306b6d4\" stroke-width=\"1\" opacity=\"0.3\"><path d=\"M0 50 H100 M50 0 V100\"/></g></svg>')",
-                backgroundSize: '200px',
+                background: 'linear-gradient(110deg, rgba(3,21,56,0.94) 0%, rgba(3,21,56,0.8) 35%, rgba(3,21,56,0.35) 65%, transparent 100%)',
               }}
             />
+            {/* Subtle pattern overlay */}
+            <div
+              className="absolute inset-0 opacity-[0.05]"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 24h48M24 0v48' stroke='%2306b6d4' stroke-width='0.5' fill='none'/%3E%3C/svg%3E")`,
+                backgroundSize: '48px 48px',
+              }}
+            />
+            {/* Soft cyan glow overlay */}
+            <div
+              className="absolute inset-0 opacity-90"
+              style={{
+                background: 'radial-gradient(ellipse 80% 60% at 30% 30%, rgba(6, 182, 212, 0.12), transparent 50%)',
+              }}
+            />
+            {/* Vignette for depth */}
+            <div className="absolute inset-0 overlay-vignette opacity-60" />
           </div>
         ))}
-      </div>
 
-      {/* Content Section - Split Layout */}
-      <div className="relative h-full flex items-center z-20">
-        <div className="container mx-auto px-6 md:px-10 lg:px-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Side - Content Card */}
-            <div className="space-y-6 lg:space-y-8">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-3">
-                <div 
-                  className="backdrop-blur-sm px-4 py-2 rounded-full border"
+        {/* Top-edge gradient overlay */}
+        <div
+          className="absolute inset-0 z-10 pointer-events-none"
                   style={{
-                    backgroundColor: currentSlideData.accent === 'cyan-400' 
-                      ? 'rgba(34, 211, 238, 0.2)' 
-                      : 'rgba(6, 182, 212, 0.2)',
-                    borderColor: currentSlideData.accent === 'cyan-400'
-                      ? 'rgba(34, 211, 238, 0.3)'
-                      : 'rgba(6, 182, 212, 0.3)',
-                  }}
-                >
-                  <div className="flex items-center gap-2">
-                    <IconComponent className="w-5 h-5 text-cyan-400" />
-                    <span className="text-cyan-400 text-sm font-semibold uppercase tracking-wider">
-                      {currentSlideData.badge}
+            background: 'linear-gradient(180deg, rgba(3,21,56,0.4) 0%, transparent 25%)',
+          }}
+        />
+
+        {/* Content */}
+        <div className="relative z-20 h-full flex items-center">
+          <div className="container mx-auto px-4 sm:px-6 md:px-8 lg:px-10 max-w-6xl">
+            <div className="max-w-xl md:max-w-2xl">
+              <span className="inline-flex items-center rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-3 py-1 text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-[#06b6d4] mb-2 sm:mb-3">
+                {slide.badge}
                     </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Main Title */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight">
-                {currentSlideData.title}
+              <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight mb-2 sm:mb-3">
+                {slide.title}
               </h1>
-
-              {/* Description */}
-              <p className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-xl">
-                {currentSlideData.description}
+              <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-4 sm:mb-5 max-w-lg">
+                {slide.description}
               </p>
-
-              {/* CTA Button */}
-              <div className="pt-2">
-                <Button 
-                  asChild
-                  size="lg"
-                  className={`bg-gradient-to-r ${currentSlideData.gradient} hover:opacity-90 text-white text-base md:text-lg px-8 py-6 font-semibold shadow-2xl transition-all group border-0`}
+              {slide.ctaLink.startsWith('http') ? (
+                <a
+                  href={slide.ctaLink}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white text-[#031538] hover:bg-white/95 font-semibold px-5 py-3 sm:px-6 sm:py-3.5 text-sm shadow-xl transition-all hover:shadow-2xl hover:-translate-y-0.5"
                 >
-                  <a href={currentSlideData.ctaLink} className="inline-flex items-center gap-2">
-                    {currentSlideData.ctaText}
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </a>
-                </Button>
-              </div>
-
-              {/* Feature Pills */}
-              <div className="flex flex-wrap gap-3 pt-4">
-                {[
-                  { icon: Zap, text: 'Lightning Fast' },
-                  { icon: Lock, text: 'Secure' },
-                  { icon: Globe, text: 'Global Reach' },
-                ].map((feature, idx) => (
-                  <div 
-                    key={idx}
-                    className="bg-white/10 backdrop-blur-sm border border-white/20 px-4 py-2 rounded-full flex items-center gap-2"
-                  >
-                    <feature.icon className="w-4 h-4 text-cyan-400" />
-                    <span className="text-white text-sm font-medium">{feature.text}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Side - Visual Element (Optional decorative content) */}
-            <div className="hidden lg:block relative">
-              <div className="relative">
-                {/* Decorative Elements */}
-                <div className="absolute -top-8 -right-8 w-64 h-64 bg-cyan-400/20 rounded-full blur-3xl"></div>
-                <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl"></div>
-                
-                {/* Stats Card */}
-                <div className="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 shadow-2xl">
-                  <div className="space-y-6">
-                    <div>
-                      <div className="text-4xl font-bold text-white mb-1">99.9%</div>
-                      <div className="text-cyan-400 text-sm font-medium">Uptime Guarantee</div>
-                    </div>
-                    <div className="h-px bg-white/20"></div>
-                    <div>
-                      <div className="text-4xl font-bold text-white mb-1">24/7</div>
-                      <div className="text-cyan-400 text-sm font-medium">Expert Support</div>
-                    </div>
-                    <div className="h-px bg-white/20"></div>
-                    <div>
-                      <div className="text-4xl font-bold text-white mb-1">100+</div>
-                      <div className="text-cyan-400 text-sm font-medium">Countries Served</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  {slide.ctaText}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <Link
+                  to={slide.ctaLink}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white text-[#031538] hover:bg-white/95 font-semibold px-5 py-3 sm:px-6 sm:py-3.5 text-sm shadow-xl transition-all hover:shadow-2xl hover:-translate-y-0.5"
+                >
+                  {slide.ctaText}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
           </div>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+        {/* Arrows */}
       <button
-        onClick={prevSlide}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full p-3 md:p-4 transition-all group border border-white/20"
+          type="button"
+          onClick={() => go((current - 1 + slides.length) % slides.length)}
+          className="absolute left-3 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-30 rounded-full p-2.5 sm:p-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-6 h-6 md:w-7 md:h-7 text-white group-hover:scale-110 transition-transform" />
+          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
       </button>
-      
       <button
-        onClick={nextSlide}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full p-3 md:p-4 transition-all group border border-white/20"
+          type="button"
+          onClick={() => go((current + 1) % slides.length)}
+          className="absolute right-3 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-30 rounded-full p-2.5 sm:p-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-6 h-6 md:w-7 md:h-7 text-white group-hover:scale-110 transition-transform" />
+          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
       </button>
 
-      {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-3">
-        {slides.map((_, index) => (
+        {/* Dots + slide count */}
+        <div className="absolute bottom-3 sm:bottom-4 left-0 right-0 z-30 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <div className="flex gap-2">
+            {slides.map((_, i) => (
           <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`h-2 rounded-full transition-all ${
-              index === currentSlide
-                ? 'w-10 bg-cyan-400 shadow-lg shadow-cyan-400/50'
-                : 'w-2 bg-white/40 hover:bg-white/60'
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
+                key={i}
+                type="button"
+                onClick={() => go(i)}
+                className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent ${
+                  i === current ? 'w-6 sm:w-8 bg-white' : 'w-1.5 sm:w-2 bg-white/40 hover:bg-white/60'
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={i === current ? 'true' : undefined}
           />
         ))}
+          </div>
+          <span className="text-xs text-white/60 font-medium tabular-nums">
+            {current + 1} / {slides.length}
+          </span>
       </div>
 
-      {/* Progress Bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-30">
-        <div
-          className={`h-full bg-gradient-to-r ${currentSlideData.gradient} transition-all duration-6000 ease-linear`}
-          style={{
-            width: isAutoPlaying ? '100%' : '0%',
-            animation: isAutoPlaying ? 'progress 6s linear' : 'none',
-          }}
-        />
+        {/* Progress bar */}
+        <div className="absolute bottom-0 left-0 right-0 h-0.5 sm:h-1 bg-white/10 z-30">
+          <div
+            key={current}
+            className="h-full bg-gradient-to-r from-[#0A4DA2] to-[#06b6d4]"
+            style={{ animation: 'hero-progress 5.5s linear forwards' }}
+          />
+        </div>
       </div>
 
       <style>{`
-        @keyframes progress {
+        @keyframes hero-progress {
           from { width: 0%; }
           to { width: 100%; }
         }
       `}</style>
-    </div>
+    </section>
   );
 };
 

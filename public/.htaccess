@@ -4,7 +4,8 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# SPA routing: serve index.html for non-file requests
+# SPA routing: serve index.html for non-file requests (skip /billing/ for WHMCS)
+RewriteCond %{REQUEST_URI} !^/billing/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]

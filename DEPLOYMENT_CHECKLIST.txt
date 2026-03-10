@@ -14,10 +14,9 @@
   □ 3. Navigate to public_html
   □ 4. Backup existing files (if any)
   □ 5. Keep /billing/ folder (WHMCS - DON'T DELETE!)
-  □ 6. Upload all files from /dist/ folder
-  □ 7. Upload .htaccess file (security & routing)
-  □ 8. Set permissions: Files=644, Folders=755
-  □ 9. Verify .htaccess is visible (show hidden files)
+  □ 6. Upload all files from /dist/ folder (includes .htaccess, images/, whmcs-proxy.php)
+  □ 7. Set permissions: Files=644, Folders=755
+  □ 8. Verify .htaccess is visible (show hidden files)
 
 ✅ POST-DEPLOYMENT TESTING
   □ Homepage loads: https://fiddotechnology.com
@@ -40,6 +39,7 @@
   □ WhatsApp widget works
   □ Mobile responsive design
   □ All images load correctly
+  □ Contact page: Email us and Open support ticket links work
   □ Forms work properly
 
 ✅ SECURITY CHECKS

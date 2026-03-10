@@ -4,68 +4,74 @@ import { Button } from '@/components/ui/button';
 import { Layout, Palette, Code, Monitor, Check, Medal, Award, Crown, Zap, Shield, Headphones } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const WHMCS_WEB_DESIGN_BASE = 'https://fiddotechnology.com/billing/index.php?rp=/store/web-design';
+const WEB_DESIGN_ORDER_URL = `${WHMCS_WEB_DESIGN_BASE}`;
+
 const WebDesign = () => {
   const packages = [
     {
       id: 1,
       name: 'Bronze Package',
       price: '$300',
+      orderUrl: `${WHMCS_WEB_DESIGN_BASE}/bronze-package`,
       icon: Medal,
       color: 'amber',
-      subtitle: 'For startups, freelancers, and small businesses',
-      description: 'For startups, freelancers, and small businesses who want a clean and professional website.',
+      subtitle: 'Professional presence for small businesses',
+      description: 'A complete, responsive website that establishes your brand online. Ideal for portfolios, local businesses, and startups ready to attract customers.',
       features: [
-        'Up to 5 custom-designed pages (Home, About, Services, Contact, etc.)',
-        'Modern, responsive layout (mobile, tablet, and desktop)',
-        'Basic on-page SEO (meta tags, titles, sitemap)',
-        'Contact form and Google Map integration',
-        'Content placement (client-provided text and images)',
-        'Standard UI/UX layout with smooth navigation',
-        '1 revision round'
+        'Up to 5 custom-designed pages (Home, About, Services, Contact, plus one)',
+        'Fully responsive layout — mobile, tablet, and desktop',
+        'On-page SEO basics: meta tags, titles, XML sitemap',
+        'Contact form and optional Google Maps integration',
+        'Content integration (your copy and images)',
+        'Clear UI/UX with intuitive navigation',
+        'One round of revisions included'
       ],
-      whyChoose: 'A practical choice for individuals or small companies launching their first website. It delivers professional quality at an affordable price.',
+      whyChoose: 'Best value for a professional website without compromise. Get a fast, modern site that builds trust and converts visitors into leads.',
       featured: false
     },
     {
       id: 2,
       name: 'Silver Package',
       price: '$550',
+      orderUrl: `${WHMCS_WEB_DESIGN_BASE}/silver-package`,
       icon: Award,
       color: 'slate',
-      subtitle: 'For growing companies',
-      description: 'For growing companies looking for a more dynamic and polished web presence.',
+      subtitle: 'Growth-ready design for scaling businesses',
+      description: 'A polished, multi-page site with design preview and stronger SEO. Perfect for companies expanding their reach and converting more visitors.',
       features: [
         'Up to 10 fully customized pages',
-        'Professional UI/UX design (Figma preview before coding)',
-        'WordPress or HTML/CSS integration',
-        'SEO setup (meta tags, analytics, sitemap)',
+        'UI/UX design with Figma mockup before development',
+        'WordPress or custom HTML/CSS implementation',
+        'SEO setup: meta tags, analytics, sitemap',
         'WhatsApp and email chat integration',
-        'Optimized loading speed and caching',
-        'Clean, modern visual design aligned with your brand',
-        '2 revision rounds'
+        'Performance tuning: caching and load optimization',
+        'Brand-consistent visuals and typography',
+        'Two rounds of revisions included'
       ],
-      whyChoose: 'Balanced between cost and quality — this plan offers flexibility, elegant design, and improved visibility for businesses expanding online.',
+      whyChoose: 'The right balance of scope and investment. Elevate your online presence with a design that reflects your brand and supports growth.',
       featured: true
     },
     {
       id: 3,
       name: 'Gold Package',
       price: '$800',
+      orderUrl: `${WHMCS_WEB_DESIGN_BASE}/gold-package`,
       icon: Crown,
       color: 'yellow',
-      subtitle: 'For established brands',
-      description: 'For established brands and organizations seeking premium, high-performance design.',
+      subtitle: 'Enterprise-grade design and performance',
+      description: 'A high-performance, scalable website with advanced UX and SEO. Built for established brands that demand quality and measurable results.',
       features: [
         'Up to 15–20 custom-designed pages',
-        'Advanced UI/UX design with animations and motion effects',
-        'Built using Next.js or WordPress Pro',
-        'Design tailored for brand storytelling and engagement',
-        'Full SEO structure with keyword optimization',
-        'High-speed optimization (90+ PageSpeed target)',
-        'Structured content and layout planning',
-        '3 revision rounds'
+        'Advanced UI/UX with motion and micro-interactions',
+        'Next.js or WordPress Pro implementation',
+        'Brand storytelling and conversion-focused layout',
+        'Full SEO: keyword strategy and on-page optimization',
+        'Performance target: 90+ PageSpeed score',
+        'Content and information architecture planning',
+        'Three rounds of revisions included'
       ],
-      whyChoose: 'This package provides a fully customized, high-end digital presence. Perfect for professional brands that need performance, beauty, and long-term scalability.',
+      whyChoose: 'A long-term digital asset that performs. Ideal for brands that need a scalable, fast, and professionally maintained website.',
       featured: false
     }
   ];
@@ -92,209 +98,151 @@ const WebDesign = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white relative overflow-hidden">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-gray-950 overflow-hidden">
+      <div className="fixed inset-0 -z-10 pointer-events-none gradient-mesh" />
       <Header />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative py-24 overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-[#031538]">
-          <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(6,182,212,0.2),transparent_70%)]" />
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\"><path d=\"M0 100 H200 M100 0 V200\" stroke=\"%2306b6d4\" stroke-opacity=\"0.12\" stroke-width=\"0.5\"/></svg>')",
-                backgroundSize: '400px',
-              }}
-            />
-          </div>
-          <div className="relative container mx-auto px-4 text-center z-10">
-            <div
-              initial={{ scale: 0.5, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 mb-6"
-            >
-              <Monitor className="w-10 h-10 text-cyan-400" />
+        <section className="relative py-8 md:py-12 overflow-hidden bg-[#031538]">
+          <div
+            className="absolute inset-0 opacity-95"
+            style={{ background: 'linear-gradient(135deg, #031538 0%, #052466 40%, #0A4DA2 80%, rgba(6,182,212,0.3) 100%)' }}
+          />
+          <div
+            className="absolute inset-0 opacity-[0.06]"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 24h48M24 0v48' stroke='%2306b6d4' stroke-width='0.5' fill='none'/%3E%3C/svg%3E")`,
+              backgroundSize: '48px 48px',
+            }}
+          />
+          <div className="relative container mx-auto px-4 md:px-6 text-center z-10 max-w-4xl">
+            <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-white/10 border border-white/20 mb-3">
+              <Monitor className="w-5 h-5 text-[#06b6d4]" />
             </div>
-            
-            <h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-5xl md:text-6xl font-bold mb-6 text-white"
-            >
-              Web Design & Development
-            </h1>
-            
-            <p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-xl text-cyan-200 max-w-3xl mx-auto leading-relaxed"
-            >
-              Modern, responsive websites that are fast, accessible, and beautiful
-            </p>
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-2">Web Design & Development</h1>
+            <p className="text-white/85 text-sm md:text-base max-w-2xl mx-auto">Custom websites built for speed, clarity, and results — from simple brochures to full-scale business sites.</p>
           </div>
         </section>
 
-        {/* What We Deliver */}
-        <section className="relative py-20 bg-gradient-to-b from-white via-blue-50/30 to-white overflow-hidden">
+        <section className="relative py-10 md:py-12 overflow-hidden">
+          <div className="absolute inset-0 bg-white dark:bg-gray-900/50" />
           <div
-            className="absolute inset-0 opacity-10"
+            className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
             style={{
-              backgroundImage:
-                "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"180\"><g fill=\"none\" stroke=\"%230A4DA2\" stroke-opacity=\"0.1\" stroke-width=\"1\"><path d=\"M0 90 H180 M90 0 V180\"/></g></svg>')",
-              backgroundSize: '260px',
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16h32M16 0v32' stroke='%230A4DA2' stroke-width='0.4' fill='none'/%3E%3C/svg%3E")`,
+              backgroundSize: '32px 32px',
             }}
           />
-          <div className="relative container mx-auto px-4 z-10">
-            <h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl font-bold text-center mb-16 text-slate-900"
-            >
-              What We Deliver
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="relative container mx-auto px-4 md:px-6 z-10">
+            <header className="mb-8 md:mb-9">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-fiddo-blue dark:text-fiddo-cyan mb-2">What we deliver</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight text-center">What You Get</h2>
+              <p className="text-slate-600 dark:text-gray-400 text-sm mt-2 text-center max-w-xl mx-auto">Every project includes responsive design, clear structure, and standards-based code.</p>
+            </header>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
               {[
-                { icon: Layout, title: 'Responsive Layouts', desc: 'Pixel-perfect designs that adapt to mobile, tablet, and desktop' },
-                { icon: Palette, title: 'Brand-Aligned UI', desc: 'Cohesive visuals, typography, and color systems that reflect your brand' },
-                { icon: Code, title: 'Clean, Scalable Code', desc: 'Accessible, SEO-friendly, and high-performance implementations' }
-              ].map((item, idx) => (
-                <div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="group bg-white p-8 rounded-xl border border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all text-center"
-                >
-                  <div className="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition-colors">
-                    <item.icon className="w-7 h-7 text-blue-600" />
+                { icon: Layout, title: 'Responsive Layouts', desc: 'Designs that work on every device — mobile, tablet, and desktop — with no loss of clarity or usability.' },
+                { icon: Palette, title: 'Brand-Consistent Design', desc: 'Visuals, typography, and color used consistently so your site reinforces your brand identity.' },
+                { icon: Code, title: 'Standards-Based Code', desc: 'Accessible, SEO-friendly build that’s fast to load and easy to maintain or extend.' },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                <div key={item.title} className="group text-center p-6 rounded-xl border border-slate-200/80 dark:border-gray-700/50 bg-white dark:bg-gray-800/50">
+                  <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-gray-700/80 flex items-center justify-center mx-auto mb-4 text-fiddo-blue dark:text-fiddo-cyan">
+                    <Icon className="w-6 h-6" strokeWidth={2} />
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-slate-900">{item.title}</h3>
-                  <p className="text-gray-600">{item.desc}</p>
+                  <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-gray-400">{item.desc}</p>
                 </div>
-              ))}
+              ); })}
             </div>
           </div>
         </section>
 
-        {/* Website Packages */}
-        <section className="relative py-20 bg-gray-50 overflow-hidden">
+        <section className="relative py-10 md:py-12 overflow-hidden bg-slate-50/80 dark:bg-gray-950/80">
           <div
-            className="absolute inset-0 opacity-15 mix-blend-overlay"
+            className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
             style={{
-              backgroundImage: "radial-gradient(rgba(6,182,212,0.15) 1px, transparent 1px)",
-              backgroundSize: '28px 28px',
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16h32M16 0v32' stroke='%230A4DA2' stroke-width='0.4' fill='none'/%3E%3C/svg%3E")`,
+              backgroundSize: '32px 32px',
             }}
           />
-          <div className="relative container mx-auto px-4 z-10">
-            <div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-slate-900">Website Design Packages</h2>
-              <p className="text-xl text-gray-600">Choose the perfect package for your project</p>
-            </div>
+          <div className="relative container mx-auto px-4 md:px-6 z-10">
+            <header className="text-center mb-8 md:mb-9">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-fiddo-blue dark:text-fiddo-cyan mb-2">Packages</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Website Design Packages</h2>
+              <p className="text-slate-600 dark:text-gray-400 text-sm mt-2 max-w-xl mx-auto">Fixed-scope packages with clear deliverables. Pick the one that fits your size and goals.</p>
+            </header>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-              {packages.map((pkg, index) => {
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
+              {packages.map((pkg) => {
                 const Icon = pkg.icon;
                 const colorClasses = getColorClasses(pkg.color);
-                
                 return (
                   <div
                     key={pkg.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ y: -8 }}
-                    className={`relative bg-white rounded-2xl border transition-all shadow-lg hover:shadow-xl ${
-                      pkg.featured 
-                        ? 'border-blue-500 scale-105' 
-                        : 'border-gray-200'
+                    className={`relative bg-white dark:bg-gray-800/50 rounded-xl border transition-all ${
+                      pkg.featured ? 'border-fiddo-blue/50 dark:border-fiddo-cyan/50 ring-2 ring-fiddo-blue/10' : 'border-slate-200/80 dark:border-gray-700/50'
                     }`}
                   >
                     {pkg.featured && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
-                        <span className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+                      <div className="absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-fiddo-blue to-fiddo-cyan" />
+                    )}
+                    {pkg.featured && (
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
+                        <span className="bg-gradient-to-r from-fiddo-blue to-fiddo-cyan text-white px-4 py-1 rounded-full text-xs font-bold">
                           Most Popular
                         </span>
                       </div>
                     )}
-                    
-                    <div className="p-8 flex flex-col h-full">
-                      {/* Header */}
+                    <div className="p-6 md:p-8 flex flex-col h-full pt-8">
                       <div className="text-center mb-6">
-                        <div 
-                          whileHover={{ scale: 1.1, rotate: 5 }}
-                          className={`inline-flex items-center gap-2 px-4 py-2 rounded-full border ${colorClasses.badge} mb-4`}
-                        >
-                          <Icon className={`w-5 h-5 ${colorClasses.icon}`} />
-                          <span className="font-bold text-sm uppercase tracking-wider">{pkg.name.split(' ')[0]}</span>
+                        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border ${colorClasses.badge} mb-3`}>
+                          <Icon className={`w-4 h-4 ${colorClasses.icon}`} />
+                          <span className="font-bold text-xs uppercase tracking-wider">{pkg.name.split(' ')[0]}</span>
                         </div>
-                        
-                        <h3 className="text-2xl font-bold text-slate-900 mb-2">{pkg.name}</h3>
-                        <p className="text-sm text-gray-600 mb-4">{pkg.subtitle}</p>
-                        
-                        <div className="mt-4">
-                          <span className="text-5xl font-bold text-slate-900">{pkg.price}</span>
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{pkg.name}</h3>
+                        <p className="text-sm text-slate-600 dark:text-gray-400 mb-4">{pkg.subtitle}</p>
+                        <div className="mt-2">
+                          <span className="text-3xl font-bold text-slate-900 dark:text-white">{pkg.price}</span>
                         </div>
                       </div>
-
-                      {/* Description */}
-                      <p className="text-sm text-gray-600 mb-6 text-center leading-relaxed">
-                        {pkg.description}
-                      </p>
-
-                      {/* Features */}
-                      <div className="mb-6 flex-1">
-                        <h4 className="font-semibold text-slate-900 mb-3">Features:</h4>
+                      <p className="text-sm text-slate-600 dark:text-gray-400 mb-5 text-center leading-relaxed">{pkg.description}</p>
+                      <div className="mb-5 flex-1">
+                        <h4 className="font-semibold text-slate-900 dark:text-white mb-2 text-sm">Features:</h4>
                         <ul className="space-y-2">
-                          {pkg.features.map((feature, idx) => (
-                            <li 
-                              key={feature}
-                              initial={{ opacity: 0, x: -10 }}
-                              whileInView={{ opacity: 1, x: 0 }}
-                              viewport={{ once: true }}
-                              transition={{ delay: index * 0.1 + idx * 0.03 }}
-                              className="flex items-start gap-2"
-                            >
-                              <Check className="w-4 h-4 text-green-600 flex-shrink-0 mt-0.5" />
-                              <span className="text-sm text-gray-700">{feature}</span>
+                          {pkg.features.map((feature) => (
+                            <li key={feature} className="flex items-start gap-2">
+                              <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                              <span className="text-sm text-slate-600 dark:text-gray-400">{feature}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
-
-                      {/* Why Choose */}
-                      <div className="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                        <h4 className="font-semibold text-slate-900 mb-2 text-sm">Why Choose {pkg.name.split(' ')[0]}:</h4>
-                        <p className="text-xs text-gray-600 leading-relaxed">{pkg.whyChoose}</p>
+                      <div className="mb-6 p-4 bg-slate-50 dark:bg-gray-700/30 rounded-xl border border-slate-200/80 dark:border-gray-600/50">
+                        <h4 className="font-semibold text-slate-900 dark:text-white mb-2 text-sm">Why this package</h4>
+                        <p className="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">{pkg.whyChoose}</p>
                       </div>
-
-                      {/* CTA Button */}
-                      <a
-                        href="/contact"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className={`block w-full text-center font-bold rounded-xl py-4 transition-all ${
-                          pkg.featured
-                            ? 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg'
-                            : 'bg-gray-100 hover:bg-gray-200 text-slate-900 border border-gray-300'
-                        }`}
-                      >
-                        Get Quote
-                      </a>
+                      <div className="flex flex-col gap-3">
+                        <a
+                          href={pkg.orderUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`block w-full text-center font-semibold rounded-xl py-3 transition-opacity ${
+                            pkg.featured
+                              ? 'bg-gradient-to-r from-fiddo-blue to-fiddo-cyan hover:opacity-95 text-white'
+                              : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 border border-slate-900 dark:border-white'
+                          }`}
+                        >
+                          Order Now
+                        </a>
+                        <Link
+                          to="/contact"
+                          className="block w-full text-center font-medium rounded-xl py-2.5 text-sm text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-gray-600 hover:border-slate-300 dark:hover:border-gray-500 transition-colors"
+                        >
+                          Get a custom quote
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 );
@@ -303,73 +251,53 @@ const WebDesign = () => {
           </div>
         </section>
 
-        {/* Why Choose Us */}
-        <section className="py-20 bg-white">
-          <div className="container mx-auto px-4 max-w-6xl">
-            <h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl font-bold text-center mb-16 text-slate-900"
-            >
-              Why Choose FIDDO Technology
-            </h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <section className="relative py-10 md:py-12 overflow-hidden">
+          <div className="absolute inset-0 bg-white dark:bg-gray-900/50" />
+          <div
+            className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16h32M16 0v32' stroke='%230A4DA2' stroke-width='0.4' fill='none'/%3E%3C/svg%3E")`,
+              backgroundSize: '32px 32px',
+            }}
+          />
+          <div className="relative container mx-auto px-4 md:px-6 max-w-6xl z-10">
+            <header className="mb-8 md:mb-9">
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-fiddo-blue dark:text-fiddo-cyan mb-2">Why us</p>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight text-center">Why Work With Us</h2>
+              <p className="text-slate-600 dark:text-gray-400 text-sm mt-2 text-center max-w-xl mx-auto">We combine clear process, modern tech, and support so your project stays on track.</p>
+            </header>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
               {[
-                { icon: Zap, title: 'Fast Delivery', desc: 'Quick turnaround times without compromising quality. Get your website up and running in days, not months.' },
-                { icon: Shield, title: 'Secure & Reliable', desc: 'Built with security best practices, SSL certificates, and regular backups to protect your digital assets.' },
-                { icon: Headphones, title: 'Ongoing Support', desc: 'We don\'t disappear after launch. Enjoy dedicated support and maintenance for your website.' }
-              ].map((item, idx) => (
-                <div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="group bg-white p-8 rounded-xl border border-gray-200 hover:border-blue-400 hover:shadow-lg transition-all"
-                >
-                  <div className="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
-                    <item.icon className="w-7 h-7 text-blue-600" />
+                { icon: Zap, title: 'Clear timelines', desc: 'Agreed milestones and delivery dates. No endless back-and-forth — you know when your site goes live.' },
+                { icon: Shield, title: 'Secure & maintainable', desc: 'Sites built with security and performance in mind. Optional SSL, backups, and updates so you stay protected.' },
+                { icon: Headphones, title: 'Support after launch', desc: 'Post-launch support and maintenance available so your site stays fast, secure, and up to date.' },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="p-6 rounded-xl border border-slate-200/80 dark:border-gray-700/50 bg-white dark:bg-gray-800/50">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-gray-700/80 flex items-center justify-center mb-4 text-fiddo-blue dark:text-fiddo-cyan">
+                      <Icon className="w-6 h-6" strokeWidth={2} />
+                    </div>
+                    <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-2">{item.title}</h3>
+                    <p className="text-sm text-slate-600 dark:text-gray-400">{item.desc}</p>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 text-slate-900">{item.title}</h3>
-                  <p className="text-gray-600">{item.desc}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section 
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="py-20 bg-white"
-        >
-          <div className="container mx-auto px-4 text-center">
-            <div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-[#001f3f]">Start Your Web Project</h2>
-              <p className="text-xl mb-8 text-gray-700 max-w-2xl mx-auto">
-                Let's design and build a website that drives results
-              </p>
-              <div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Button 
-                  asChild
-                  size="lg"
-                  className="bg-[#001f3f] hover:bg-[#002a54] text-white text-lg px-10 py-7 font-semibold shadow-xl"
-                >
-                  <Link to="/contact">Request a Proposal</Link>
-                </Button>
-              </div>
+        <section className="relative py-10 md:py-12 overflow-hidden bg-slate-50/80 dark:bg-gray-950/80">
+          <div className="relative container mx-auto px-4 md:px-6 text-center z-10 max-w-2xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4">Ready to Start?</h2>
+            <p className="text-slate-600 dark:text-gray-400 text-sm md:text-base mb-6">Choose a package and order online, or contact us for a tailored proposal.</p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+              <Button asChild size="lg" className="rounded-xl bg-gradient-to-r from-fiddo-blue to-fiddo-cyan hover:opacity-95 text-white font-semibold w-full sm:w-auto">
+                <a href={WEB_DESIGN_ORDER_URL} target="_blank" rel="noopener noreferrer">View packages & order</a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="rounded-xl w-full sm:w-auto">
+                <Link to="/contact">Request a custom quote</Link>
+              </Button>
             </div>
           </div>
         </section>
